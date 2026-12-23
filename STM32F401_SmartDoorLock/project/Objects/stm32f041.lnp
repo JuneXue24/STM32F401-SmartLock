@@ -58,6 +58,7 @@
 ".\objects\led.o"
 ".\objects\key.o"
 ".\objects\l9110s.o"
+".\objects\nv400f.o"
 ".\objects\app.o"
 --strict --scatter ".\Objects\stm32f041.sct"
 --summary_stderr --info summarysizes --map --load_addr_map_info --xref --callgraph --symbols

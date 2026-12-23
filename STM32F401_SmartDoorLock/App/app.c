@@ -17,6 +17,7 @@ void Task1(void *arg)
 	printf("Task1\r\n");
 	while(1)
 	{
+		taskENTER_CRITICAL();
 		if(usart1_info.flag == 1)
 		{
 			usart1_info.flag = 0;
@@ -24,23 +25,28 @@ void Task1(void *arg)
 			if(strcmp(usart1_info.data,"智能开锁") == 0)
 			{
 				Smart_Unlock();
+				delay_ms(500);
+				NV400_SendCMD(0x12);
 				printf("已开锁\r\n");
-				delay_ms(1000);
 			}
-			else if(strcmp(usart1_info.data,"close") == 0)
+			else if(strcmp(usart1_info.data,"关门") == 0)
 			{
-				L9110_PWM_Lock();
-				printf("已关锁\r\n");
+				NV400_SendCMD(0x13);
+				printf("已关门\r\n");
 				delay_ms(1500);
 			}
 		}
+		taskEXIT_CRITICAL();
 		u8 key = 0;
 		key = Key_S_Or_L();
 		if(key == 1)
 		{
-			L9110_PWM_Unlock();
-			printf("已开锁\r\n");
-			delay_ms(1000);
+			static u8 CMD = 0x00;
+			NV400_SendCMD(CMD);
+			printf("开始播放：0X%x\r\n",CMD);
+			CMD++;
+			if(CMD>0x2d)
+				CMD=0x00;
 		}	
 	}
 }
@@ -53,6 +59,7 @@ void Task2(void *arg)
 		key2 = Key_S_Or_L();
 		if(key2 == 2)
 		{
+			NV400_SendCMD(0x13);
 			L9110_PWM_Lock();
 			printf("已关锁\r\n");
 			delay_ms(1500);
@@ -64,10 +71,11 @@ void Task2(void *arg)
 void App_Init(void)
 {
 	NVIC_SetPriorityGrouping(7 - 2);
+	delay_init(84);
 	Led_Init();
 	Key_Init();
-	delay_init(84);
 	USART1_Init(115200);
 	L9110_PWM_Init();
+	NV400_Init();
 	printf("Start\r\n");
 }

@@ -49,3 +49,4 @@
 .\objects\delay.o: ..\user\usart2.h
 .\objects\delay.o: ..\Hardware\l9110.h
 .\objects\delay.o: ..\App\app.h
+.\objects\delay.o: ..\Hardware\NV400.h

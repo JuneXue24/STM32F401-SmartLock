@@ -22,23 +22,23 @@ Dialog DLL:      TCM.DLL V1.36.2.0
  
 <h2>Project:</h2>
 C:\Mac\Home\Developer\SmartDoorLock\STM32F401_SmartDoorLock\project\stm32f041.uvprojx
-Project File Date:  12/22/2026
+Project File Date:  12/23/2026
 
 <h2>Output:</h2>
 *** Using Compiler 'V5.06 update 6 (build 750)', folder: 'C:\Keil_v5\ARM\ARMCC\Bin'
 Build target 'Target 1'
-compiling app.c...
-..\Hardware\led.h(17): warning:  #1-D: last line of file ends without a newline
-  #endif
+compiling l9110s.c...
 ..\user\delay.h(7): warning:  #1295-D: Deprecated declaration Delay_Nop_us - give arg types
   void Delay_Nop_us();
 ..\user\delay.h(14): warning:  #1-D: last line of file ends without a newline
+  #endif
+..\Hardware\led.h(17): warning:  #1-D: last line of file ends without a newline
   #endif
 ..\Hardware\key.h(7): warning:  #1295-D: Deprecated declaration Key_S_Or_L - give arg types
   u8 Key_S_Or_L();
 ..\Hardware\key.h(11): warning:  #1-D: last line of file ends without a newline
   #endif
-..\App\app.h(22): warning:  #1-D: last line of file ends without a newline
+..\App\app.h(23): warning:  #1-D: last line of file ends without a newline
   #endif
 ..\user\main.h(4): warning:  #1-D: last line of file ends without a newline
   #endif
@@ -50,15 +50,19 @@ compiling app.c...
   #endif
 ..\Hardware\l9110.h(20): warning:  #1-D: last line of file ends without a newline
   #endif
-..\App\app.h(22): warning:  #1-D: last line of file ends without a newline
+..\Hardware\NV400.h(15): warning:  #1-D: last line of file ends without a newline
   #endif
-..\App\app.c(24): warning:  #223-D: function "strcmp" declared implicitly
-  			if(strcmp(usart1_info.data,"ÖÇÄÜ¿ªËø") == 0)
-..\App\app.c: 13 warnings, 0 errors
+..\App\app.h(23): warning:  #1-D: last line of file ends without a newline
+  #endif
+..\Hardware\l9110.h(20): warning:  #1-D: last line of file ends without a newline
+  #endif
+..\Hardware\l9110s.c(147): warning:  #1-D: last line of file ends without a newline
+  }
+..\Hardware\l9110s.c: 15 warnings, 0 errors
 linking...
-Program Size: Code=12744 RO-data=424 RW-data=160 ZI-data=7560  
+Program Size: Code=13378 RO-data=466 RW-data=164 ZI-data=7556  
 FromELF: creating hex file...
-".\Objects\stm32f041.axf" - 0 Error(s), 13 Warning(s).
+".\Objects\stm32f041.axf" - 0 Error(s), 15 Warning(s).
 
 <h2>Software Packages used:</h2>
 
@@ -72,7 +76,7 @@ Package Vendor: Keil
   C:\Users\junexue\AppData\Local\Arm\Packs\Keil\STM32F4xx_DFP\2.13.0\Drivers\CMSIS\Device\ST\STM32F4xx\Include
 
 <h2>Collection of Component Files used:</h2>
-Build Time Elapsed:  00:00:03
+Build Time Elapsed:  00:00:05
 </pre>
 </body>
 </html>

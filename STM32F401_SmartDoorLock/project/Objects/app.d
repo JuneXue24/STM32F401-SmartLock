@@ -48,3 +48,4 @@
 .\objects\app.o: ..\user\usart1.h
 .\objects\app.o: ..\user\usart2.h
 .\objects\app.o: ..\Hardware\l9110.h
+.\objects\app.o: ..\Hardware\NV400.h

@@ -79,7 +79,7 @@ void L9110_PWM_Lock(void)
 void Smart_Unlock(void)
 {
     L9110_PWM_Unlock();
-    delay_ms(500);
+    delay_ms(1000);
     L9110_PWM_Lock();
 }
 

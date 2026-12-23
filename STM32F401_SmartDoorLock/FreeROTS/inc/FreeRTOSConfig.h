@@ -678,6 +678,6 @@
 //任务上下文切换：PendSV 被配置为最低优先级，确保切换不会打断高优先级中断，切换完成后恢复新任务
 #define	xPortPendSVHandler		PendSV_Handler
 //系统节拍时钟：驱动 FreeRTOS 的时间基准，处理延时、超时和时间片调度
-#define	xPortSysTickHandler		SysTick_Handler
+//#define	xPortSysTickHandler		SysTick_Handler
 
 #endif /* FREERTOS_CONFIG_H */

@@ -49,3 +49,4 @@
 .\objects\main.o: ..\user\usart2.h
 .\objects\main.o: ..\Hardware\l9110.h
 .\objects\main.o: ..\App\app.h
+.\objects\main.o: ..\Hardware\NV400.h

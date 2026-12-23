@@ -43,6 +43,18 @@ static u8  fac_us=0;							//us延时倍乘数
 static u16 fac_ms=0;							//ms延时倍乘数,在os下,代表每个节拍的ms数
  
  
+extern void xPortSysTickHandler(void);
+
+//systick中断服务函数,使用OS时用到
+//调度器启动前 SysTick 不操作内核数据(否则 pxCurrentTCB 为 NULL 会 HardFault),
+//调度器启动后才执行真正的节拍处理
+void SysTick_Handler(void)
+{
+	if(xTaskGetSchedulerState()!=taskSCHEDULER_NOT_STARTED)//系统已经运行
+	{
+		xPortSysTickHandler();
+	}
+}
 
 //初始化延迟函数
 //SYSTICK的时钟固定为AHB时钟，基础例程里面SYSTICK时钟频率为AHB/8

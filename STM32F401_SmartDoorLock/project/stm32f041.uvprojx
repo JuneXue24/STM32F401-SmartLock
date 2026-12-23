@@ -697,6 +697,11 @@
               <FileType>1</FileType>
               <FilePath>..\Hardware\l9110s.c</FilePath>
             </File>
+            <File>
+              <FileName>NV400F.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\Hardware\NV400F.c</FilePath>
+            </File>
           </Files>
         </Group>
         <Group>

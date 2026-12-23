@@ -47,4 +47,5 @@
 .\objects\usart1.o: ..\user\usart2.h
 .\objects\usart1.o: ..\Hardware\l9110.h
 .\objects\usart1.o: ..\App\app.h
+.\objects\usart1.o: ..\Hardware\NV400.h
 .\objects\usart1.o: C:\Keil_v5\ARM\ARMCC\Bin\..\include\stdio.h

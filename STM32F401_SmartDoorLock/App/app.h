@@ -9,6 +9,7 @@
 #include "usart2.h"
 #include "delay.h"
 #include "l9110.h"
+#include "NV400.h"
 
 void App_Init(void);
 void Start_TaskFunction(void *arg);
