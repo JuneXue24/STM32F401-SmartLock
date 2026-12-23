@@ -1,0 +1,96 @@
+
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "STM32: 检测开发板",
+            "type": "process",
+            "command": "openocd",
+            "args": [
+                "-f", "interface/stlink.cfg",
+                "-f", "target/stm32f4x.cfg",
+                "-c", "adapter speed 100",
+                "-c", "init",
+                "-c", "targets",
+                "-c", "flash info 0",
+                "-c", "shutdown"
+            ],
+            "options": {
+                "cwd": "/Users/junexue/Developer/SmartDoorLock/STM32F401_SmartDoorLock"
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "STM32: 编译 Keil 工程",
+            "type": "process",
+            "command": "/bin/bash",
+            "args": [
+                "scripts/keil-build.sh",
+                "build"
+            ],
+            "options": {
+                "cwd": "/Users/junexue/Developer/SmartDoorLock/STM32F401_SmartDoorLock"
+            },
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "STM32: 重编译 Keil 工程",
+            "type": "process",
+            "command": "/bin/bash",
+            "args": [
+                "scripts/keil-build.sh",
+                "rebuild"
+            ],
+            "options": {
+                "cwd": "/Users/junexue/Developer/SmartDoorLock/STM32F401_SmartDoorLock"
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "STM32: 烧录 Keil 固件",
+            "type": "process",
+            "command": "openocd",
+            "args": [
+                "-f", "interface/stlink.cfg",
+                "-f", "target/stm32f4x.cfg",
+                "-c", "adapter speed 100",
+                "-c",
+                "program {project/Objects/stm32f041.hex} verify reset exit"
+            ],
+            "options": {
+                "cwd": "/Users/junexue/Developer/SmartDoorLock/STM32F401_SmartDoorLock"
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "STM32: 一键编译并烧录",
+            "type": "process",
+            "command": "/bin/bash",
+            "args": [
+                "-c",
+                "/bin/bash scripts/keil-build.sh build && openocd -f interface/stlink.cfg -f target/stm32f4x.cfg -c 'adapter speed 100' -c 'program {project/Objects/stm32f041.hex} verify reset exit'"
+            ],
+            "options": {
+                "cwd": "/Users/junexue/Developer/SmartDoorLock/STM32F401_SmartDoorLock"
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "STM32: 重编译并烧录",
+            "type": "process",
+            "command": "/bin/bash",
+            "args": [
+                "-c",
+                "/bin/bash scripts/keil-build.sh rebuild && openocd -f interface/stlink.cfg -f target/stm32f4x.cfg -c 'adapter speed 100' -c 'program {project/Objects/stm32f041.hex} verify reset exit'"
+            ],
+            "options": {
+                "cwd": "/Users/junexue/Developer/SmartDoorLock/STM32F401_SmartDoorLock"
+            },
+            "problemMatcher": []
+        }
+    ]
+}

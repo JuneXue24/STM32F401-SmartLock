@@ -1,0 +1,32 @@
+[
+    {
+        "key": "cmd+alt+1",
+        "command": "workbench.action.tasks.runTask",
+        "args": "STM32: 检测开发板"
+    },
+    {
+        "key": "cmd+alt+2",
+        "command": "workbench.action.tasks.runTask",
+        "args": "STM32: 编译 Keil 工程"
+    },
+    {
+        "key": "cmd+alt+3",
+        "command": "workbench.action.tasks.runTask",
+        "args": "STM32: 烧录 Keil 固件"
+    },
+    {
+        "key": "cmd+alt+4",
+        "command": "workbench.action.tasks.runTask",
+        "args": "STM32: 一键编译并烧录"
+    },
+    {
+        "key": "cmd+alt+6",
+        "command": "workbench.action.tasks.runTask",
+        "args": "STM32: 重编译 Keil 工程"
+    },
+    {
+        "key": "cmd+alt+7",
+        "command": "workbench.action.tasks.runTask",
+        "args": "STM32: 重编译并烧录"
+    }
+]

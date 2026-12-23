@@ -1,0 +1,12 @@
+.\objects\list.o: ..\FreeROTS\src\list.c
+.\objects\list.o: C:\Keil_v5\ARM\ARMCC\Bin\..\include\stdlib.h
+.\objects\list.o: ..\FreeROTS\inc\FreeRTOS.h
+.\objects\list.o: C:\Keil_v5\ARM\ARMCC\Bin\..\include\stddef.h
+.\objects\list.o: C:\Keil_v5\ARM\ARMCC\Bin\..\include\stdint.h
+.\objects\list.o: ..\FreeROTS\inc\FreeRTOSConfig.h
+.\objects\list.o: ..\FreeROTS\inc\projdefs.h
+.\objects\list.o: ..\FreeROTS\inc\portable.h
+.\objects\list.o: ..\FreeROTS\inc\deprecated_definitions.h
+.\objects\list.o: ..\FreeROTS\inc\portmacro.h
+.\objects\list.o: ..\FreeROTS\inc\mpu_wrappers.h
+.\objects\list.o: ..\FreeROTS\inc\list.h

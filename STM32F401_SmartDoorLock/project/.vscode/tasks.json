@@ -1,0 +1,161 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "STM32: 检测开发板",
+            "type": "process",
+            "command": "/bin/bash",
+            "args": [
+                "scripts/keil-build.sh",
+                "detect"
+            ],
+            "options": {
+                "cwd": "/Users/junexue/Developer/SmartDoorLock/STM32F401_SmartDoorLock"
+            },
+            "problemMatcher": [],
+            "presentation": {
+                "reveal": "always",
+                "panel": "dedicated",
+                "clear": true
+            }
+        },
+        {
+            "label": "STM32: 编译 Keil 工程",
+            "type": "process",
+            "command": "/bin/bash",
+            "args": [
+                "scripts/keil-build.sh",
+                "build"
+            ],
+            "options": {
+                "cwd": "/Users/junexue/Developer/SmartDoorLock/STM32F401_SmartDoorLock"
+            },
+            "problemMatcher": {
+                "owner": "keil-ac5",
+                "source": "Keil AC5",
+                "fileLocation": "absolute",
+                "pattern": {
+                    "regexp": "^(?:\\x1b\\[[0-9;]*m)?KEIL_DIAG\\|(.+?)\\|(\\d+)\\|(warning|error)\\|([^\\x1b]*)(?:\\x1b\\[[0-9;]*m)?$",
+                    "file": 1,
+                    "line": 2,
+                    "severity": 3,
+                    "message": 4
+                }
+            },
+            "presentation": {
+                "reveal": "always",
+                "panel": "dedicated",
+                "clear": true
+            },
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            }
+        },
+        {
+            "label": "STM32: 烧录 Keil 固件",
+            "type": "process",
+            "command": "/bin/bash",
+            "args": [
+                "scripts/keil-build.sh",
+                "flash"
+            ],
+            "options": {
+                "cwd": "/Users/junexue/Developer/SmartDoorLock/STM32F401_SmartDoorLock"
+            },
+            "problemMatcher": [],
+            "presentation": {
+                "reveal": "always",
+                "panel": "dedicated",
+                "clear": true
+            }
+        },
+        {
+            "label": "STM32: 一键编译并烧录",
+            "type": "process",
+            "command": "/bin/bash",
+            "args": [
+                "scripts/keil-build.sh",
+                "build-flash"
+            ],
+            "options": {
+                "cwd": "/Users/junexue/Developer/SmartDoorLock/STM32F401_SmartDoorLock"
+            },
+            "problemMatcher": {
+                "owner": "keil-ac5",
+                "source": "Keil AC5",
+                "fileLocation": "absolute",
+                "pattern": {
+                    "regexp": "^(?:\\x1b\\[[0-9;]*m)?KEIL_DIAG\\|(.+?)\\|(\\d+)\\|(warning|error)\\|([^\\x1b]*)(?:\\x1b\\[[0-9;]*m)?$",
+                    "file": 1,
+                    "line": 2,
+                    "severity": 3,
+                    "message": 4
+                }
+            },
+            "presentation": {
+                "reveal": "always",
+                "panel": "dedicated",
+                "clear": true
+            }
+        },
+        {
+            "label": "STM32: 重编译 Keil 工程",
+            "type": "process",
+            "command": "/bin/bash",
+            "args": [
+                "scripts/keil-build.sh",
+                "rebuild"
+            ],
+            "options": {
+                "cwd": "/Users/junexue/Developer/SmartDoorLock/STM32F401_SmartDoorLock"
+            },
+            "problemMatcher": {
+                "owner": "keil-ac5",
+                "source": "Keil AC5",
+                "fileLocation": "absolute",
+                "pattern": {
+                    "regexp": "^(?:\\x1b\\[[0-9;]*m)?KEIL_DIAG\\|(.+?)\\|(\\d+)\\|(warning|error)\\|([^\\x1b]*)(?:\\x1b\\[[0-9;]*m)?$",
+                    "file": 1,
+                    "line": 2,
+                    "severity": 3,
+                    "message": 4
+                }
+            },
+            "presentation": {
+                "reveal": "always",
+                "panel": "dedicated",
+                "clear": true
+            }
+        },
+        {
+            "label": "STM32: 重编译并烧录",
+            "type": "process",
+            "command": "/bin/bash",
+            "args": [
+                "scripts/keil-build.sh",
+                "rebuild-flash"
+            ],
+            "options": {
+                "cwd": "/Users/junexue/Developer/SmartDoorLock/STM32F401_SmartDoorLock"
+            },
+            "problemMatcher": {
+                "owner": "keil-ac5",
+                "source": "Keil AC5",
+                "fileLocation": "absolute",
+                "pattern": {
+                    "regexp": "^(?:\\x1b\\[[0-9;]*m)?KEIL_DIAG\\|(.+?)\\|(\\d+)\\|(warning|error)\\|([^\\x1b]*)(?:\\x1b\\[[0-9;]*m)?$",
+                    "file": 1,
+                    "line": 2,
+                    "severity": 3,
+                    "message": 4
+                }
+            },
+            "presentation": {
+                "reveal": "always",
+                "panel": "dedicated",
+                "clear": true
+            }
+        }
+    ]
+}

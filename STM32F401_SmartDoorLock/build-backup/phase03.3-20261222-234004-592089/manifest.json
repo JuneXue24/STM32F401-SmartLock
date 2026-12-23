@@ -1,0 +1,26 @@
+[
+  {
+    "path": ".vscode/tasks.json",
+    "existed": true
+  },
+  {
+    "path": "project/.vscode/tasks.json",
+    "existed": true
+  },
+  {
+    "path": "scripts/keil-worker-start.ps1",
+    "existed": false
+  },
+  {
+    "path": "scripts/keil-build.sh",
+    "existed": true
+  },
+  {
+    "path": "scripts/keil-worker.ps1",
+    "existed": false
+  },
+  {
+    "path": "scripts/keil-console.py",
+    "existed": false
+  }
+]

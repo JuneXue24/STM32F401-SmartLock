@@ -1,0 +1,15 @@
+.\objects\event_groups.o: ..\FreeROTS\src\event_groups.c
+.\objects\event_groups.o: C:\Keil_v5\ARM\ARMCC\Bin\..\include\stdlib.h
+.\objects\event_groups.o: ..\FreeROTS\inc\FreeRTOS.h
+.\objects\event_groups.o: C:\Keil_v5\ARM\ARMCC\Bin\..\include\stddef.h
+.\objects\event_groups.o: C:\Keil_v5\ARM\ARMCC\Bin\..\include\stdint.h
+.\objects\event_groups.o: ..\FreeROTS\inc\FreeRTOSConfig.h
+.\objects\event_groups.o: ..\FreeROTS\inc\projdefs.h
+.\objects\event_groups.o: ..\FreeROTS\inc\portable.h
+.\objects\event_groups.o: ..\FreeROTS\inc\deprecated_definitions.h
+.\objects\event_groups.o: ..\FreeROTS\inc\portmacro.h
+.\objects\event_groups.o: ..\FreeROTS\inc\mpu_wrappers.h
+.\objects\event_groups.o: ..\FreeROTS\inc\task.h
+.\objects\event_groups.o: ..\FreeROTS\inc\list.h
+.\objects\event_groups.o: ..\FreeROTS\inc\timers.h
+.\objects\event_groups.o: ..\FreeROTS\inc\event_groups.h

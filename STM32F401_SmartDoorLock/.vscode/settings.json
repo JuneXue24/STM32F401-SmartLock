@@ -1,0 +1,23 @@
+{
+    "files.encoding": "utf8",
+    "files.autoGuessEncoding": false,
+    "files.eol": "\n",
+
+    "[c]": {
+        "files.encoding": "gbk",
+        "files.eol": "\r\n"
+    },
+
+    "[cpp]": {
+        "files.encoding": "gbk",
+        "files.eol": "\r\n"
+    },
+
+    "[asm]": {
+        "files.encoding": "gbk"
+    },
+
+    "editor.tabSize": 4,
+    "editor.insertSpaces": true,
+    "cmake.sourceDirectory": "/Users/junexue/Developer/SmartDoorLock/STM32F401_SmartDoorLock/FreeROTS/inc"
+}

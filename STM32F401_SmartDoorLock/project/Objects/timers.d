@@ -1,0 +1,15 @@
+.\objects\timers.o: ..\FreeROTS\src\timers.c
+.\objects\timers.o: C:\Keil_v5\ARM\ARMCC\Bin\..\include\stdlib.h
+.\objects\timers.o: ..\FreeROTS\inc\FreeRTOS.h
+.\objects\timers.o: C:\Keil_v5\ARM\ARMCC\Bin\..\include\stddef.h
+.\objects\timers.o: C:\Keil_v5\ARM\ARMCC\Bin\..\include\stdint.h
+.\objects\timers.o: ..\FreeROTS\inc\FreeRTOSConfig.h
+.\objects\timers.o: ..\FreeROTS\inc\projdefs.h
+.\objects\timers.o: ..\FreeROTS\inc\portable.h
+.\objects\timers.o: ..\FreeROTS\inc\deprecated_definitions.h
+.\objects\timers.o: ..\FreeROTS\inc\portmacro.h
+.\objects\timers.o: ..\FreeROTS\inc\mpu_wrappers.h
+.\objects\timers.o: ..\FreeROTS\inc\task.h
+.\objects\timers.o: ..\FreeROTS\inc\list.h
+.\objects\timers.o: ..\FreeROTS\inc\queue.h
+.\objects\timers.o: ..\FreeROTS\inc\timers.h
