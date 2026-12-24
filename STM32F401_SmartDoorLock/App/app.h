@@ -10,6 +10,8 @@
 #include "delay.h"
 #include "l9110.h"
 #include "NV400.h"
+#include "usart6.h"
+#include "MG200.h"
 
 void App_Init(void);
 void Start_TaskFunction(void *arg);

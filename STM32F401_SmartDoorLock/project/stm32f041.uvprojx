@@ -417,6 +417,11 @@
               <FileType>1</FileType>
               <FilePath>..\user\usart2.c</FilePath>
             </File>
+            <File>
+              <FileName>usart6.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\user\usart6.c</FilePath>
+            </File>
           </Files>
         </Group>
         <Group>
@@ -701,6 +706,11 @@
               <FileName>NV400F.c</FileName>
               <FileType>1</FileType>
               <FilePath>..\Hardware\NV400F.c</FilePath>
+            </File>
+            <File>
+              <FileName>MG200.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\Hardware\MG200.c</FilePath>
             </File>
           </Files>
         </Group>

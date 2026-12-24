@@ -19,6 +19,7 @@ typedef struct{
 
 extern USART_INFO usart1_info;
 extern USART_INFO usart2_info;
+extern USART_INFO usart6_info;
 
 
 #endif

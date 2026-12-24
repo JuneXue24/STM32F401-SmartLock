@@ -37,16 +37,50 @@ void Task1(void *arg)
 			}
 		}
 		taskEXIT_CRITICAL();
-		u8 key = 0;
+		u8 key = 0,ret = 0;
 		key = Key_S_Or_L();
 		if(key == 1)
 		{
-			static u8 CMD = 0x00;
-			NV400_SendCMD(CMD);
-			printf("开始播放：0X%x\r\n",CMD);
-			CMD++;
-			if(CMD>0x2d)
-				CMD=0x00;
+			u8 num = 3;
+			while(num--)
+			{
+				NV400_SendCMD(0x10);
+				printf("请放下手指\r\n");
+				ret = FingerPrint_Enroll(1);
+			if(ret == 0)
+			{
+				printf("成功！\r\n");
+				//NV400_SendCMD(0x1C);
+			}
+			else
+			{
+				printf("注册失败！\r\n");
+				printf("串口6接收到的信息：");
+				NV400_SendCMD(0x1A);
+				for(u8 i = 0;i<8;i++)
+					printf("0X%X ",usart6_info.data[i]);
+				printf("\r\n");
+			}
+			}
+			
+			while(!FingerPrint_READ);
+
+			ret = FingerPrint_Enroll(1);
+			if(ret == 0)
+			{
+				printf("注册成功！\r\n");
+				//NV400_SendCMD(0x1C);
+			}
+			else
+			{
+				printf("注册失败！\r\n");
+				printf("串口6接收到的信息：");
+				NV400_SendCMD(0x1A);
+				for(u8 i = 0;i<8;i++)
+					printf("0X%X ",usart6_info.data[i]);
+				printf("\r\n");
+			}
+			while(FingerPrint_READ);
 		}	
 	}
 }
@@ -78,4 +112,6 @@ void App_Init(void)
 	L9110_PWM_Init();
 	NV400_Init();
 	printf("Start\r\n");
+	NV400_SendCMD(0x12);
+	FingerPrint_Init();
 }
