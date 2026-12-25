@@ -35,37 +35,18 @@ void Task1(void *arg)
 				printf("已关门\r\n");
 				delay_ms(1500);
 			}
+			else if(strcmp(usart1_info.data,"删除所有指纹") == 0)
+			{
+				FingerPrint_EraseAll();
+			}
 		}
 		taskEXIT_CRITICAL();
 		u8 key = 0,ret = 0;
+		u8 id = 1;
 		key = Key_S_Or_L();
 		if(key == 1)
 		{
-			u8 num = 3;
-			while(num--)
-			{
-				NV400_SendCMD(0x10);
-				printf("请放下手指\r\n");
-				ret = FingerPrint_Enroll(1);
-			if(ret == 0)
-			{
-				printf("成功！\r\n");
-				//NV400_SendCMD(0x1C);
-			}
-			else
-			{
-				printf("注册失败！\r\n");
-				printf("串口6接收到的信息：");
-				NV400_SendCMD(0x1A);
-				for(u8 i = 0;i<8;i++)
-					printf("0X%X ",usart6_info.data[i]);
-				printf("\r\n");
-			}
-			}
-			
-			while(!FingerPrint_READ);
-
-			ret = FingerPrint_Enroll(1);
+			ret = FingerPrint_Enroll(id);
 			if(ret == 0)
 			{
 				printf("注册成功！\r\n");
@@ -75,14 +56,13 @@ void Task1(void *arg)
 			{
 				printf("注册失败！\r\n");
 				printf("串口6接收到的信息：");
-				NV400_SendCMD(0x1A);
+				//NV400_SendCMD(0x1A);
 				for(u8 i = 0;i<8;i++)
 					printf("0X%X ",usart6_info.data[i]);
 				printf("\r\n");
 			}
-			while(FingerPrint_READ);
-		}	
 	}
+}
 }
 
 void Task2(void *arg)
@@ -93,14 +73,25 @@ void Task2(void *arg)
 		key2 = Key_S_Or_L();
 		if(key2 == 2)
 		{
-			NV400_SendCMD(0x13);
-			L9110_PWM_Lock();
-			printf("已关锁\r\n");
-			delay_ms(1500);
+		u8 key = 0,ret = 0;
+		u8 id = 91;
+		key = Key_S_Or_L();
+		if(key == 2)
+		{
+			ret = FingerPrint_Match1N(&id);
+			if(ret == 0)
+			{
+				printf("对比成功，欢迎回家！\r\n");
+				Smart_Unlock();
+			}
+			else
+			{
+				printf("对比失败，原因：%d\r\n",ret);
+			}
 		}
 	}
 }
-
+}
 /*******初始化函数*******/
 void App_Init(void)
 {

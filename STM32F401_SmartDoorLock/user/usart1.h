@@ -13,7 +13,7 @@ void USART1_SendString(char *str);
 void USART1_RecvString(char *str);
 typedef struct{
 	char data[SIZE_OF_MAX];
-	u8 flag;
+	volatile u8 flag;
 	u8 num;
 }USART_INFO;
 

@@ -58,9 +58,10 @@ void FingerPrint_SendData(u8 cmd,u8 par)
     USART6_SendByte(cmd);
     USART6_SendByte(par);
     USART6_SendByte(0x00);
-    check = ((0x6C+0x63+0x62+cmd+par+0x00)   & 0xff);
+    check = ((0x63+0x62+cmd+par+0x00)   & 0xff);
     USART6_SendByte(check);
-    //等待数据包接收
+   
+    // 清除接收完成标志
     usart6_info.flag = 0;
 }
 
@@ -80,11 +81,23 @@ void FingerPrint_SendData(u8 cmd,u8 par)
 *******************/
 u8 FingerPrint_AnalyseData(u8 cmd,u8 *ret,u8 *par)
 {
+    // 等待上一次数据发送完成
+    while(usart6_info.flag == 0);
+   usart6_info.flag = 0;
     u8 check = 0;
     if(usart6_info.data[0] != 0x6C) return 1;
     if(usart6_info.data[1] != 0x62) return 2;
     if(usart6_info.data[2] != 0x63) return 3;
-    if(usart6_info.data[3] != cmd)  return 4;
+    //if(usart6_info.data[3] != cmd)  return 4;
+    u8 recv_cmd = usart6_info.data[3];
+    if(recv_cmd != cmd)
+    {
+        printf("期望CMD：0X%02X\r\n", cmd);
+        printf("实际CMD：0X%02X\r\n", recv_cmd);
+        printf("接收标志：%d\r\n", usart6_info.flag);
+
+        return 4;
+    }
     *ret = usart6_info.data[4];
     *par = usart6_info.data[5];
     check = ((0x62+0x63+cmd+*ret+*par) & 0xff);
@@ -107,7 +120,7 @@ u8 FingerPrint_CaptureExtract(u8 par)
     //发送采集指纹指令
     FingerPrint_SendData(0x51,par);
     //接收解析数据包指令
-    ret = FingerPrint_AnalyseData(0x51,&ret,&ack_par);
+    ret = FingerPrint_AnalyseData(0x51,&res,&ack_par);
     if(ret)
     {
         printf("通信失败，失败原因：%d\r\n",ret);
@@ -135,17 +148,45 @@ return 0;
 函数名称：FingerPrint_Enroll
 函数功能：MG200指纹模块注册
 函数返回值：u8 进展，0表示无误
-函数参数：u8 par
+函数参数：u8 id
 备注：
     u8 返回值为状态
 *******************/
-u8 FingerPrint_Enroll(u8 par)
+u8 FingerPrint_Enroll(u8 id)
 {
+    u8 num = 3, i = 0;
     u8 res = 0, ack_par = 0, ret = 0;
+    while(num)
+    { 
+       // NV400_SendCMD(0x10);
+        printf("请放下手指，完成第%d次指纹采集\r\n",i+1);
+        while(!FingerPrint_READ);
+        FingerPrint_SendData(0x51,0x00+i);
+        ret = FingerPrint_AnalyseData(0x51,&res,&ack_par);
+        if(ret==0&&res==0)
+        {
+            printf("第%d次指纹采集采集成功！\r\n",i+1);
+           // NV400_SendCMD(0x1C);
+            num--;
+            i++;
+        }
+        else
+        {
+            printf("第%d次指纹采集采集失败，请重新采集\r\n",i+1);
+            printf("失败原因：%d\r\n",ret);
+            printf("串口6接收到的信息：");
+				//NV400_SendCMD(0x1A);
+				for(u8 i = 0;i<8;i++)
+					printf("0X%X ",usart6_info.data[i]);
+				printf("\r\n");
+          //  NV400_SendCMD(0x1A);
+        }
+        while(FingerPrint_READ);
+    }
     //发送采集指纹指令
-    FingerPrint_SendData(0x7F,par);
+    FingerPrint_SendData(0x7F,id);
     //接收解析数据包指令
-    ret = FingerPrint_AnalyseData(0x7F,&ret,&ack_par);
+    ret = FingerPrint_AnalyseData(0x7F,&res,&ack_par);
     if(ret)
     {
         printf("通信失败，失败原因：%d\r\n",ret);
@@ -159,4 +200,98 @@ u8 FingerPrint_Enroll(u8 par)
 		case 0x93: printf("已经注册的 ID\r\n"); break;
 		case 0x94: printf("指纹提取次数 < 3\r\n"); break;
 	}
+    return 0;
+}
+
+/*****************
+函数名称：FingerPrint_Match1N
+函数功能：MG200指纹模块指纹对比
+函数返回值：u8 进展，0表示无误
+函数参数：u8 *id
+备注：
+    u8 返回值为状态
+*******************/
+u8 FingerPrint_Match1N(u8 *id)
+{
+    if(FingerPrint_READ)
+    {
+        u8 res = 0, ack_par = 0, ret = 0;
+        //发送采集指纹指令
+        FingerPrint_SendData(0x71,0x00);
+        //接收解析数据包指令
+        ret = FingerPrint_AnalyseData(0x71,&res,&ack_par);
+        if(ret)
+        {
+            printf("通信失败，失败原因：%d\r\n",ret);
+            return 0xff;
+        }
+        switch(res)
+			{
+			    case 0x00: printf("对比成功！ID:%d\r\n",*id);Smart_Unlock();NV400_SendCMD(0x12);
+				            break;
+			    case 0x92: printf("对比失败！\r\n"); break;
+				default:   printf("对比失败！\r\n"); break;
+			}
+    }
+    return 0;
+}
+
+/*****************
+函数名称：FingerPrint_EraseOne
+函数功能：MG200指纹模块删除指定ID用户
+函数返回值：u8 进展，0表示无误
+函数参数：u8 id
+备注：
+    u8 返回值为状态
+*******************/
+u8 FingerPrint_EraseOne(u8 id)
+{
+    u8 res = 0, ack_par = 0, ret = 0;
+   //发送采集指纹指令
+    FingerPrint_SendData(0x73,id);
+    //接收解析数据包指令
+    ret = FingerPrint_AnalyseData(0x73,&res,&ack_par);
+    if(ret)
+    {
+        printf("通信失败，失败原因：%d\r\n",ret);
+        return 0xff;
+    }  
+    switch(res)
+	{
+	case 0x00: printf("删除成功！\r\n");NV400_SendCMD(0x05);break;
+	case 0x83: printf("参数错误！\r\n");break;
+	case 0x90: printf("未注册用户！\r\n"); break;
+	case 0xff: printf("写入ROM错误！\r\n"); break;	
+	default:   printf("删除失败！\r\n"); break;
+	}
+    return 0;
+}
+
+/*****************
+函数名称：FingerPrint_EraseAll
+函数功能：MG200指纹模块删除指定ID用户
+函数返回值：u8 进展，0表示无误
+函数参数：void
+备注：
+    u8 返回值为状态
+*******************/
+u8 FingerPrint_EraseAll(void)
+{
+    u8 res = 0, ack_par = 0, ret = 0;
+   //发送采集指纹指令
+    FingerPrint_SendData(0x54,0x00);
+    //接收解析数据包指令
+    ret = FingerPrint_AnalyseData(0x54,&res,&ack_par);
+    if(ret)
+    {
+        printf("通信失败，失败原因：%d\r\n",ret);
+        return 0xff;
+    }
+    switch(res)
+	{
+	case 0x00: printf("删除成功！\r\n");NV400_SendCMD(0x05);break;
+	case 0x90: printf("删除失败！case 0x90\r\n"); break;
+	default:   printf("删除失败！默认情况\r\n"); break;
+	}
+	return 0;
 }
