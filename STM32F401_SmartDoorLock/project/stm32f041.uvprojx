@@ -422,6 +422,16 @@
               <FileType>1</FileType>
               <FilePath>..\user\usart6.c</FilePath>
             </File>
+            <File>
+              <FileName>spi.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\user\spi.c</FilePath>
+            </File>
+            <File>
+              <FileName>iic.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\user\iic.c</FilePath>
+            </File>
           </Files>
         </Group>
         <Group>
@@ -711,6 +721,16 @@
               <FileName>MG200.c</FileName>
               <FileType>1</FileType>
               <FilePath>..\Hardware\MG200.c</FilePath>
+            </File>
+            <File>
+              <FileName>rfid.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\Hardware\rfid.c</FilePath>
+            </File>
+            <File>
+              <FileName>at24c02.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\Hardware\at24c02.c</FilePath>
             </File>
           </Files>
         </Group>

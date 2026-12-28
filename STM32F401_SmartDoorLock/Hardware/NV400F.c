@@ -93,5 +93,5 @@ void NV400_SendCMD(u8 CMD)
     }
     NV400_DATA_H;
     //µÈ´ýÃ¦Ïß±äµÍ
-    while(!NV400_BUSY);
+    while(NV400_BUSY);
 }

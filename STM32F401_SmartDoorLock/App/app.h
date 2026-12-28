@@ -1,6 +1,8 @@
 #ifndef _APP_H
 #define _APP_H
 #include "stm32f4xx.h"
+#include "string.h"
+#include "stdlib.h"
 #include "FreeRTOS.h"
 #include "task.h"
 #include "led.h"
@@ -12,6 +14,12 @@
 #include "NV400.h"
 #include "usart6.h"
 #include "MG200.h"
+#include "spi.h"
+#include "rfid.h"
+#include "iic.h"
+#include "at24c02.h"
+
+
 
 void App_Init(void);
 void Start_TaskFunction(void *arg);

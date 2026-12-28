@@ -1,5 +1,5 @@
-#ifndef _USART1_H
-#define _USART1_H
+#ifndef _USART2_H
+#define _USART2_H
 #include "stm32f4xx.h"
 #include <stdio.h>
 #include "main.h"
