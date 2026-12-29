@@ -215,23 +215,22 @@ u8 IIC3_RecvByte(u8 ack)
 *******/
 void IIC1_Init(void)
 {
-	//使能时钟
-	RCC_AHB1PeriphClockCmd(RCC_AHB1Periph_GPIOB,ENABLE);
-	//GPIOA的配置
-	GPIO_InitTypeDef GPIO_InitStruct = {0};
-	GPIO_InitStruct.GPIO_Pin = GPIO_Pin_6;//引脚
-	GPIO_InitStruct.GPIO_Mode = GPIO_Mode_OUT;//输出模式
-	GPIO_InitStruct.GPIO_OType = GPIO_OType_OD;//开漏输出
-	GPIO_InitStruct.GPIO_Speed = GPIO_Medium_Speed;//中速
-	GPIO_InitStruct.GPIO_PuPd = GPIO_PuPd_UP;
-	GPIO_Init(GPIOA,&GPIO_InitStruct);
-	//GPIOC的配置
-	GPIO_InitStruct.GPIO_Pin = GPIO_Pin_7;//引脚
-	GPIO_Init(GPIOC,&GPIO_InitStruct);
+    GPIO_InitTypeDef GPIO_InitStruct = {0};
 
-	//空闲状态：
-	IIC1_SDA_H;
-	IIC1_SCL_H;
+    RCC_AHB1PeriphClockCmd(RCC_AHB1Periph_GPIOB,ENABLE);
+
+    GPIO_SetBits(GPIOB,GPIO_Pin_6 | GPIO_Pin_7);
+
+    GPIO_InitStruct.GPIO_Pin = GPIO_Pin_6 | GPIO_Pin_7;
+    GPIO_InitStruct.GPIO_Mode = GPIO_Mode_OUT;
+    GPIO_InitStruct.GPIO_OType = GPIO_OType_OD;
+    GPIO_InitStruct.GPIO_Speed = GPIO_Medium_Speed;
+    GPIO_InitStruct.GPIO_PuPd = GPIO_PuPd_UP;
+
+    GPIO_Init(GPIOB,&GPIO_InitStruct);
+
+    IIC1_SDA_H;
+    IIC1_SCL_H;
 }
 
 /*******
@@ -366,6 +365,7 @@ u8 IIC1_SendByte(u8 data)
 		IIC1_SCL_H;
 		delay_us(5);
 	}
+	
 	return IIC1_RecvAck();
 }
 /*******

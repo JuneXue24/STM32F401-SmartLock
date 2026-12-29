@@ -7,39 +7,47 @@ void Start_TaskFunction(void *arg)
 {
 	taskENTER_CRITICAL();
 	xTaskCreate(Task1,"Task1",127,NULL,0,&Task1_Handle);
-	xTaskCreate(Task2,"Task2",127,NULL,0,&Task2_Handle);
+	xTaskCreate(Task2,"Task2",127,NULL,1,&Task2_Handle);
 	taskEXIT_CRITICAL();
 	vTaskDelete(NULL);
 }
 
 void Task1(void *arg)
 {
-	printf("Task1\r\n");
-	u8 KEY = 0;
-	char sPnr[4] = {0};
-	while(1)
-	{
-		KEY = Key_S_Or_L();
-		if(KEY == 1)
-		{
-			RFID_Register(RFID_PassID);
-			if(AT24C02_Start_Flag == 0)
-				AT24C02_WritePages(4,4,RFID_PassID);
-		}
-		//delay_ms(500);
-	}
+    u8 KEY = 0;
+
+    printf("Task1\r\n");
+
+    while(1)
+    {
+        KEY = Key_S_Or_L();
+
+        if(KEY == 1)
+        {
+            RFID_Register(RFID_PassID);
+
+            if(AT24C02_Start_Flag == 0)
+            {
+                AT24C02_WritePages(
+                    4,4,RFID_PassID
+                );
+            }
+        }
+
+        vTaskDelay(pdMS_TO_TICKS(20));
+    }
 }
 
 void Task2(void *arg)
 {
-	u8 key = 0;
-	printf("Task2\r\n");
-	while(1)
-	{
-		key = Key_S_Or_L();
-		if(key == 2)
-			RFID_OpenDoor();
-	}
+    printf("Task2\r\n");
+
+    while(1)
+    {
+        TouchKey_OpenDoor();
+
+        vTaskDelay(30); 
+    }
 }
 /*******初始化函数*******/
 void App_Init(void)
@@ -55,6 +63,7 @@ void App_Init(void)
 	SPI3_Init();
 	RFID_Init();
 	AT24C02_Init();
+	TouchKey_Init();
 	if(System_IsFirstBoot())
     {
         printf("系统首次开机\r\n");

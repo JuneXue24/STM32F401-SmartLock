@@ -14,16 +14,16 @@
 #define IIC3_ACK 0
 #define IIC3_NACK 1
 
-#define IIC1_SCL_H (GPIO_SetBits(GPIOA, GPIO_Pin_6))
-#define IIC1_SCL_L (GPIO_ResetBits(GPIOA, GPIO_Pin_6))
+#define IIC1_SCL_H (GPIO_SetBits(GPIOB, GPIO_Pin_6))
+#define IIC1_SCL_L (GPIO_ResetBits(GPIOB, GPIO_Pin_6))
 
-#define IIC1_SDA_H (GPIO_SetBits(GPIOC, GPIO_Pin_7))
-#define IIC1_SDA_L (GPIO_ResetBits(GPIOC, GPIO_Pin_7))
+#define IIC1_SDA_H (GPIO_SetBits(GPIOB, GPIO_Pin_7))
+#define IIC1_SDA_L (GPIO_ResetBits(GPIOB, GPIO_Pin_7))
 
-#define IIC1_SDA_R (GPIO_ReadInputDataBit(GPIOC,GPIO_Pin_7))
+#define IIC1_SDA_R (GPIO_ReadInputDataBit(GPIOB, GPIO_Pin_7))
 
-#define IIC1_ACK 0
-#define IIC1_NACK 1
+#define IIC1_ACK   0
+#define IIC1_NACK  1
 
 void IIC3_Init(void);
 void IIC3_Start(void);

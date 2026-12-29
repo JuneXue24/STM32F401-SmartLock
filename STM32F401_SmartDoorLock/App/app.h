@@ -18,6 +18,7 @@
 #include "rfid.h"
 #include "iic.h"
 #include "at24c02.h"
+#include "CY8CMBR3116.h"
 
 
 

@@ -732,6 +732,11 @@
               <FileType>1</FileType>
               <FilePath>..\Hardware\at24c02.c</FilePath>
             </File>
+            <File>
+              <FileName>CY8CMBR3116.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\Hardware\CY8CMBR3116.c</FilePath>
+            </File>
           </Files>
         </Group>
         <Group>
