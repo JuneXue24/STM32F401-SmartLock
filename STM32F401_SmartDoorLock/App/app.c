@@ -24,6 +24,7 @@ void Task1(void *arg)
 
         if(KEY == 1)
         {
+            LCD_Clear(RED);
             RFID_Register(RFID_PassID);
 
             if(AT24C02_Start_Flag == 0)
@@ -40,13 +41,14 @@ void Task1(void *arg)
 
 void Task2(void *arg)
 {
+    
     printf("Task2\r\n");
 
     while(1)
     {
         TouchKey_OpenDoor();
-
-        vTaskDelay(30); 
+        LCD_SetLight(90);
+        
     }
 }
 /*******初始化函数*******/
@@ -64,6 +66,9 @@ void App_Init(void)
 	RFID_Init();
 	AT24C02_Init();
 	TouchKey_Init();
+    LCD_Pin_Init();
+    Lcd_Light_Init();
+    LCD_Init();
 	if(System_IsFirstBoot())
     {
         printf("系统首次开机\r\n");
