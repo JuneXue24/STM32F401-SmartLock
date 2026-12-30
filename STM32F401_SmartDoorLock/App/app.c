@@ -69,6 +69,7 @@ void App_Init(void)
     LCD_Pin_Init();
     Lcd_Light_Init();
     LCD_Init();
+    W25Q64_Init();
 	if(System_IsFirstBoot())
     {
         printf("系统首次开机\r\n");

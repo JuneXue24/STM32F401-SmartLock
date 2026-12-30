@@ -199,10 +199,26 @@ void USART1_RecvString(char *str)
 USART_INFO usart1_info = {0};
 void USART1_IRQHandler()
 {
+	static u32 addr = 0x020000;
+	static u32 cut = 0;
+	u8 data = 0;
 	//如果RDR收到数据，那么进入
 	if((USART1->SR & (1<<5)))
 	{
-		usart1_info.data[usart1_info.num++] = USART1->DR;
+		LED_BON;
+		data = USART1->DR;
+		usart1_info.data[usart1_info.num++] = data;
+		if(zk_flag == 1)
+		{
+			W25Q64_PageProgram(addr,1,&data);
+			addr++;
+			cut++;
+			if(cut>=0x141F58)
+			{
+				LED_BOFF;
+				zk_flag = 0;
+			}
+		}
 	}
 	//如果IDLE空闲，为1；则没有发送也没有接收
 	if((USART1->SR & (1<<4)))

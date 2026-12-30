@@ -6,6 +6,8 @@
 #include "main.h"
 #include <stdio.h>
 #include "usart1.h"
+#include "led.h"
+#include "w25q64.h"
 void USART1_Init(u32 brr);
 void USART1_SendByte(u8 byte);
 u8 USART1_RecvByte(void);

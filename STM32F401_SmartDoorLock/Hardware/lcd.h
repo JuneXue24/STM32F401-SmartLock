@@ -5,6 +5,7 @@
 #include "delay.h"
 #include <stddef.h>
 #include "LCDfont.h"
+#include "w25q64.h"
 
 
 
@@ -66,4 +67,11 @@ u8 LCD_ShowChinese32X32(uint16_t x0, uint16_t y0, const char *ch, uint16_t color
 u8 LCD_ShowChinese16X16(uint16_t x0, uint16_t y0, const char *ch, uint16_t color, uint16_t bgcolor);
 void LCD_ShowChar16X32(uint16_t x0, uint16_t y0, char Char, uint16_t color, uint16_t bgcolor);
 void LCD_ShowSuperString(uint16_t x0, uint16_t y0, const char *str, uint16_t color, uint16_t bgcolor, uint8_t fontSize);
+
+/******************************************支持字库*********************************************/
+void LCD_ShowChar_FromFlash(uint16_t x0, uint16_t y0, uint16_t color, uint16_t bgcolor, uint8_t fontSize, char ch);
+u8 LCD_ShowChinese_FromFlash(uint16_t x0, uint16_t y0, uint16_t color, uint16_t bgcolor, uint8_t fontSize, const char *ch);
+void LCD_ShowString_FromFlash(uint16_t x0, uint16_t y0, uint16_t color,uint16_t bgcolor, uint8_t fontSize, const char *str);
+/******************************************支持字库*********************************************/
+
 #endif

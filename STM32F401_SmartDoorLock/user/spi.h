@@ -18,10 +18,21 @@
 #define SPI2_MOSI_H (GPIO_SetBits(GPIOB, GPIO_Pin_15))
 #define SPI2_MOSI_L (GPIO_ResetBits(GPIOB, GPIO_Pin_15))
 
+#define SPI1_SCK_H (GPIO_SetBits(GPIOA, GPIO_Pin_5))
+#define SPI1_SCK_L (GPIO_ResetBits(GPIOA, GPIO_Pin_5))
+
+#define SPI1_MOSI_H (GPIO_SetBits(GPIOA, GPIO_Pin_7))
+#define SPI1_MOSI_L (GPIO_ResetBits(GPIOA, GPIO_Pin_7))
+
+#define SPI1_MISO_R (GPIO_ReadInputDataBit(GPIOA,GPIO_Pin_6))
+
 
 void SPI3_Init(void);
 u8 SPI3_Transfer(u8 tbuf);
 
 void SPI2_Init(void);
 u8 SPI2_Transfer(u8 tbuf);
+
+void SPI1_Init(void);
+u8 SPI1_Transfer(u8 tbuf);
 #endif

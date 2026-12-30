@@ -716,3 +716,212 @@ void LCD_ShowSuperString(uint16_t x0, uint16_t y0, const char *str, uint16_t col
         }
     }
 }
+
+/************************************************************************支持字库*******************************************/
+/******************************************************
+* 函数名：LCD_ShowChar_FromFlash
+* 功能：从Flash读取并显示ASCII字符
+* 参数：
+*   x0, y0    - 起始坐标
+*   color      - 字体颜色
+*   bgcolor    - 背景颜色
+*   fontSize   - 字体大小(16/32)
+*   ch         - 要显示的字符
+* 备注：地址匹配您实际的字库烧录位置
+*******************************************************/
+void LCD_ShowChar_FromFlash(uint16_t x0, uint16_t y0, uint16_t color, uint16_t bgcolor, uint8_t fontSize, char ch)
+{
+    uint8_t fontBuff[64] = {0};
+    uint32_t addr = 0x020000; // 字库起始地址
+    
+    switch(fontSize) {
+        case LCD_16X16: 
+//            addr += 0x00000000 + (ch - ' ') * 16; // ASC16.bin偏移
+		    addr += 0x00000000 + ch * 16; // ASC16.bin偏移
+            W25Q64_ReadData(addr, 16, fontBuff);
+            for(uint8_t row=0; row<16; row++) {
+                for(uint8_t col=0; col<8; col++) {
+                    uint16_t pColor = (fontBuff[row] & (0x80>>col)) ? color : bgcolor;
+                    LCD_Point(x0+col, y0+row, pColor);
+                }
+            }
+            break;
+            
+        case LCD_32X32: 
+//            addr += 0x00000806 + (ch - ' ') * 64; // ASC32.bin偏移(从0x020000+0x00000806开始)
+			addr += 0x00000806 + ch * 64;
+            W25Q64_ReadData(addr, 64, fontBuff);
+            for(uint8_t row=0; row<32; row++) {
+                uint8_t highByte = fontBuff[2*row];
+                uint8_t lowByte = fontBuff[2*row+1];
+                for(uint8_t col=0; col<16; col++) {
+                    uint16_t pColor = (col<8) ? 
+                        ((highByte & (0x80>>col)) ? color : bgcolor) :
+                        ((lowByte & (0x80>>(col-8))) ? color : bgcolor);
+                    LCD_Point(x0+col, y0+row, pColor);
+                }
+            }
+            break;
+    }
+}
+
+/******************************************************
+* 函数名：LCD_ShowChinese_FromFlash
+* 功能：从Flash读取并显示汉字
+* 参数：
+*   x0, y0    - 起始坐标
+*   color      - 字体颜色
+*   bgcolor    - 背景颜色
+*   fontSize   - 字体大小(16/32)
+*   ch         - 要显示的汉字(GBK编码)
+* 返回值：1-成功 0-失败
+* 备注：地址匹配您实际的字库烧录位置
+*******************************************************/
+u8 LCD_ShowChinese_FromFlash(uint16_t x0, uint16_t y0, uint16_t color, uint16_t bgcolor, uint8_t fontSize, const char *ch)
+{
+    uint8_t fontBuff[128] = {0};
+    uint32_t addr = 0x020000; // 字库起始地址
+    
+    switch(fontSize) {
+        case LCD_16X16: 
+            addr += 0x0000280C + ((ch[0]-0xa1)*94 + (ch[1]-0xa1)) * 32; // HZK16.bin偏移
+            W25Q64_ReadData(addr, 32, fontBuff);
+            for(uint8_t row=0; row<16; row++) {
+                uint8_t highByte = fontBuff[2*row];
+                uint8_t lowByte = fontBuff[2*row+1];
+                for(uint8_t col=0; col<16; col++) {
+                    uint16_t pColor = (col<8) ? 
+                        ((highByte & (0x80>>col)) ? color : bgcolor) :
+                        ((lowByte & (0x80>>(col-8))) ? color : bgcolor);
+                    LCD_Point(x0+col, y0+row, pColor);
+                }
+            }
+            return 1;
+            
+        case LCD_32X32: 
+            addr += 0x00042652 + ((ch[0]-0xa1)*94 + (ch[1]-0xa1)) * 128; // HZK32.bin偏移
+            W25Q64_ReadData(addr, 128, fontBuff);
+            for(uint8_t row=0; row<32; row++) {
+                uint8_t byte1 = fontBuff[4*row];
+                uint8_t byte2 = fontBuff[4*row+1];
+                uint8_t byte3 = fontBuff[4*row+2];
+                uint8_t byte4 = fontBuff[4*row+3];
+                for(uint8_t col=0; col<32; col++) {
+                    uint16_t pColor;
+                    if(col < 8) pColor = (byte1 & (0x80>>col)) ? color : bgcolor;
+                    else if(col < 16) pColor = (byte2 & (0x80>>(col-8))) ? color : bgcolor;
+                    else if(col < 24) pColor = (byte3 & (0x80>>(col-16))) ? color : bgcolor;
+                    else pColor = (byte4 & (0x80>>(col-24))) ? color : bgcolor;
+                    LCD_Point(x0+col, y0+row, pColor);
+                }
+            }
+            return 1;
+    }
+    return 0;
+}
+
+/******************************************************
+* 函数名：LCD_ShowString_FromFlash
+* 功能：显示中英文混合字符串(从Flash字库读取)
+* 参数：
+*   x0, y0    - 起始坐标
+*   color      - 字体颜色
+*   bgcolor    - 背景颜色
+*   fontSize   - 字体大小(16/32)
+*   str        - 要显示的字符串(GBK编码中文+ASCII英文)
+*******************************************************/
+void LCD_ShowString_FromFlash(uint16_t x0, uint16_t y0, uint16_t color,uint16_t bgcolor, uint8_t fontSize, const char *str)
+{
+    uint16_t x = x0;
+    uint16_t y = y0;
+    uint8_t charWidth = (fontSize == LCD_16X16) ? 16 : 32;
+    uint8_t asciiWidth = (fontSize == LCD_16X16) ? 8 : 16;
+    
+    while(*str != '\0') {
+        if((*str & 0x80) != 0) { // 中文字符
+            if(*(str+1) != '\0') {
+                if(LCD_ShowChinese_FromFlash(x, y, color, bgcolor, fontSize, str)) {
+                    x += charWidth;
+                    str += 2;
+                }
+            } else {
+                str++;
+            }
+        } else { // ASCII字符
+            if(*str >= ' ' && *str <= '~') {
+                LCD_ShowChar_FromFlash(x, y, color, bgcolor, fontSize, *str);
+                x += asciiWidth;
+            }
+            str++;
+        }
+        
+        if(x > LCD_W - charWidth) {
+            x = 0;
+            y += charWidth;
+        }
+    }
+}
+/******************************************************
+* 函数名：LCD_ShowNum_FromFlash
+* 函数功能：显示整数（基于Flash外部ASCII字库）
+* 参数：
+*   x0, y0    - 起始坐标
+*   num       - 要显示的整数（支持有符号int32_t）
+*   color     - 字体颜色
+*   bgcolor   - 背景颜色
+*   fontSize  - 字体大小(LCD_16X16 / LCD_32X32)
+*   len       - 显示位数（不足补空格，0=自动适应）
+* 返回值：None
+* 备注：依赖Flash中的ASC16.bin/ASC32.bin字库，已修复数字顺序问题
+*******************************************************/
+void LCD_ShowNum_FromFlash(uint16_t x0, uint16_t y0, int32_t num, uint16_t color, uint16_t bgcolor, uint8_t fontSize, uint8_t len)
+{
+    uint16_t x = x0;
+    uint8_t asciiWidth = (fontSize == LCD_16X16) ? 8 : 16; // 单个数字的宽度
+    uint8_t buffer[12] = {0}; // 缓存数字字符（int32_t最大11位数字+符号）
+    uint8_t digitCount = 0;   // 实际数字位数
+    uint8_t isNegative = 0;   // 是否为负数
+    uint32_t tempNum;         // 临时存储无符号数字
+
+    // 1. 处理负数：转为正数，标记符号
+    if (num < 0) {
+        isNegative = 1;
+        tempNum = (uint32_t)(-num);
+    } else {
+        tempNum = (uint32_t)num;
+    }
+
+    // 2. 数字转字符（从低位到高位存储）
+    if (tempNum == 0) {
+        buffer[digitCount++] = '0';
+    } else {
+        while (tempNum > 0 && digitCount < 11) {
+            buffer[digitCount++] = (tempNum % 10) + '0'; // 取个位数字
+            tempNum /= 10;
+        }
+    }
+
+    // 3. 加上负号（如果是负数）
+    if (isNegative) {
+        buffer[digitCount++] = '-';
+    }
+
+    // 4. 计算实际显示长度（补空格或截断）
+    uint8_t showLen = (len == 0) ? digitCount : len;
+    if (showLen < digitCount) {
+        digitCount = showLen; // 截断处理
+    }
+
+    // 5. 先输出需要补充的空格
+    uint8_t spaceCount = showLen - digitCount;
+    for (uint8_t i = 0; i < spaceCount; i++) {
+        LCD_ShowChar_FromFlash(x, y0, color, bgcolor, fontSize, ' ');
+        x += asciiWidth;
+    }
+
+    // 6. 从高位到低位输出数字（修正核心：直接反向遍历缓冲区）
+    for (int8_t i = digitCount - 1; i >= 0; i--) {
+        LCD_ShowChar_FromFlash(x, y0, color, bgcolor, fontSize, buffer[i]);
+        x += asciiWidth;
+    }
+}

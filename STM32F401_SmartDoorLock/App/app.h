@@ -20,6 +20,7 @@
 #include "at24c02.h"
 #include "CY8CMBR3116.h"
 #include "lcd.h"
+#include "w25q64.h"
 
 
 
