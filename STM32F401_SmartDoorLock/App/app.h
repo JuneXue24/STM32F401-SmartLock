@@ -21,7 +21,7 @@
 #include "CY8CMBR3116.h"
 #include "lcd.h"
 #include "w25q64.h"
-
+#include "dma.h"
 
 
 void App_Init(void);

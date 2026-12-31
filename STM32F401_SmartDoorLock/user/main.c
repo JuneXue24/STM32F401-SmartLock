@@ -12,7 +12,7 @@ int main(void)
 	// LCD_ShowChar32X32(160,160,XUE,BLUE,WHITE);
     //LCD_ShowSuperString(120,120,"信盈达",RED,WHITE,LCD_32X32);
 	//W25Q64_Zk_Erase(0x020000);
-	LCD_ShowString_FromFlash(0,0,RED,WHITE,LCD_32X32,"Hello世界");
+	LCD_ShowString_FromFlash(0,0,RED,WHITE,LCD_32X32,"JuneXue薛国骏");
 	xTaskCreate(Start_TaskFunction,"Start_Task",127,NULL,2,&Start_TaskHandle);
 	vTaskStartScheduler();
 	return 0;

@@ -432,6 +432,11 @@
               <FileType>1</FileType>
               <FilePath>..\user\iic.c</FilePath>
             </File>
+            <File>
+              <FileName>dma.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\user\dma.c</FilePath>
+            </File>
           </Files>
         </Group>
         <Group>
